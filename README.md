@@ -2,6 +2,22 @@
 
 把一个软件、一个开源项目或一个内部工具，变成 agent 能直接调用的命令行接口。
 
+## 安装
+
+需要 DeepSeek Harness **0.2.0+**（`engines.dsh`）。
+
+```bash
+# 从 npm
+dsh plugin add dsh-cli-anything
+
+# 或直接从 GitHub
+dsh plugin add github:silverwolf2me/dsh-cli-anything
+```
+
+装完重启 DSH，技能 `cli-anything` 与两个工具即刻可用；卸载时在 DSH 的 Plugins 页面移除本包即可，技能与工具会随之注销。
+
+> 首次加载技能需要联网一次（按镜像链拉取上游规程）；之后全部走本地缓存，不再联网。
+
 ## 装上之后你得到什么
 
 **一个技能：`cli-anything`**
