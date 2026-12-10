@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CLI-Anything",
+    "description": "把任意软件或代码库变成 agent 能用的 CLI：内置上游 7 阶段规程（锁定 commit）、DSH 适配层与九条实战坑。",
+    "detail": "docs/DETAIL.md"
+  }
+}

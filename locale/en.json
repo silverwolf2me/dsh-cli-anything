@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "CLI-Anything",
+    "description": "Turn any software or codebase into an agent-native CLI: the upstream 7-phase playbook at a pinned commit, plus a DSH adapter and nine pitfalls from real builds.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "dsh-cli-anything",
+  "version": "0.1.0",
+  "description": "CLI-Anything for DeepSeek Harness: turn any software or codebase into an agent-native CLI, following the upstream 7-phase harness playbook (pinned), with a DSH adapter and the pitfalls found in two real builds.",
+  "meta": {
+    "title": "CLI-Anything",
+    "description": "把任意软件/代码库变成 agent 能用的 CLI：内置上游 HARNESS.md 的 7 阶段规程（锁定 commit）、DSH 适配层和 9 条实战坑。"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cli-anything",
+    "agent-native",
+    "cli"
+  ],
+  "license": "MIT"
+}

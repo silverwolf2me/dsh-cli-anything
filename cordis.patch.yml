@@ -1,0 +1,14 @@
+# dsh-cli-anything — bundle 自己的补丁层
+#
+# 只插入插件本体的 host 行；不碰 profile 的 package.json。
+#
+# 可调项：
+#   commit      锁定上游 CLI-Anything 的 commit；留空 = 用内置 PINNED_COMMIT
+#   cacheDir    上游文档缓存目录；留空 = ~/.dsh/plugins-data/dsh-cli-anything
+#   register    是否注册 cli-anything 技能（默认 true）
+- insert:
+    - id: cli-anything
+      name: 'dsh-cli-anything'
+      config:
+        # commit: '34f519533bc175d2fe287ab8316b0dd99bb9cc43'
+        register: true

@@ -1,0 +1,22 @@
+CLI-Anything for DeepSeek Harness
+=================================
+
+This package contains an adapter, not a copy of upstream content.
+
+The playbook text that this plugin serves at runtime — `HARNESS.md`, `QUICKSTART.md`
+and `CONTRIBUTING.md` — is fetched from:
+
+    https://github.com/HKUDS/CLI-Anything
+    Copyright (c) HKUDS
+    Licensed under the Apache License, Version 2.0
+    https://www.apache.org/licenses/LICENSE-2.0
+
+It is retrieved at a commit recorded in `lib/upstream.js` (PINNED_COMMIT) and cached
+locally under the user's DSH data directory. It is not redistributed inside this
+package, and no upstream source file is modified.
+
+The adapter text in `lib/adapter.md`, the plugin code in `lib/index.js` and
+`lib/upstream.js`, and all locale and documentation files are original work for
+this plugin and are licensed MIT.
+
+Trademarks and project names belong to their respective owners.
