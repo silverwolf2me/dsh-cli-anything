@@ -117,3 +117,42 @@ concat 的播放列表、渲染的 tmp 文件，都用 `try/finally` 删；E2E �
 - 生成的 CLI 归使用者所有；上游 `HARNESS.md` 与模板来自 [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything)（Apache-2.0），对外分发时保留出处与 NOTICE。
 - 本插件锁定了上游 commit（见 `cli_anything_status`）。上游有更新时用 `cli_anything_refresh` 拉新版本，不要手改缓存文件。
 - 别把"上游文档 + 模板"整体复制成自己的仓库再号称原创 —— 这是许可证和信誉的双重问题。
+
+---
+
+## 6. 网络与镜像（拉不到规程时先看这里）
+
+技能正文 = 本适配层（随包，永远在）+ 上游 `HARNESS.md`（首次使用联网拉一次，之后读本地缓存，**0 网络**）。
+
+**拉取顺序**：`raw.githubusercontent.com` → `cdn.jsdelivr.net/gh`。任一源拿到整套文件即停；`cordis.patch.yml` 里的 `mirrors` 数组填了就整条替换默认链。
+
+### 敲黑板：jsDelivr 对新 commit 有索引延迟
+
+如果你（或用户）把锁定的 commit 换成**上游几十分钟内刚推的**那一个，会出现：
+
+- `raw.githubusercontent.com` 能取到
+- `cdn.jsdelivr.net` 还是 404（CDN 尚未索引该 commit）
+
+此时工具会报 `every mirror failed for <sha>`。**这不是 pin 写错了，也不是插件坏了。**
+
+正确处置，按成本从低到高：
+
+1. **等 5–15 分钟后重试**（大多数情况这一步就够了）
+2. 把 pin 换成稍老一点的 commit
+3. 换一个**按需抓取**的代理镜像，例如 `https://ghproxy.net/https://raw.githubusercontent.com/{repo}/{commit}/{path}`，写进 `mirrors`
+4. 网络整体不通时（超时 / DNS / `ENOTFOUND`）：让用户开代理，或只保留一个可达镜像
+
+### 失败症状 → 原因
+
+| 症状 | 多半是 |
+|---|---|
+| 所有源都 404 | commit 写错，**或该 commit 太新未被 CDN 索引** |
+| 全部超时 / `fetch failed` | 到 GitHub 的网络不通（国内常见），需要代理或镜像 |
+| 401 / 403 | 代理拦截、限流或鉴权页 |
+| 拉下来的内容不像规程（缺 "Phase 1"） | 镜像返回了错误页，换镜像 |
+
+### 拉取失败时不要做的事
+
+- **不要删缓存**。旧缓存还能用：工具会返回 `ok:false` 并说明"本地仍有缓存，技能继续用旧版本"，这比没有规程强。
+- **不要为了绕过网络问题重写技能正文**，也不要手改 `~/.dsh/plugins-data/dsh-cli-anything/` 里的文件 —— 下次 refresh 会覆盖。
+- 缓存目录：`~/.dsh/plugins-data/dsh-cli-anything/`，`meta.json` 记着 `commit`、`source`（哪个镜像）、`fetchedAt`。

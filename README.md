@@ -49,6 +49,10 @@ mirrors:
 
 模板占位符：`{repo}`、`{commit}`、`{path}`。四个镜像全失败时会报出每个 URL 的错误原因。
 
+> **注意（也写进了技能正文）**：jsDelivr 对新 commit 有索引延迟——若把 pin 换成上游刚推十几分钟的 commit，
+> 可能出现"raw 能取、jsDelivr 404"，此时 `cli_anything_refresh` 会报 `every mirror failed`。
+> 这不是 pin 写坏了：等 5–15 分钟重试、锁一个稍老的 commit，或换按需抓取的代理镜像。旧缓存不受影响，技能照常可用。
+
 ## 九条实战坑（技能里也写了）
 
 都来自两次真实构建（pypdf 库型、ffmpeg 后端型），不是抄来的清单：
