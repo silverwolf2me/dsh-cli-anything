@@ -5,10 +5,14 @@
 # 可调项：
 #   commit      锁定上游 CLI-Anything 的 commit；留空 = 用内置 PINNED_COMMIT
 #   cacheDir    上游文档缓存目录；留空 = ~/.dsh/plugins-data/dsh-cli-anything
+#   mirrors     自定义镜像模板数组（填了就替代默认链）；模板可用 {repo} {commit} {path}
+#               默认链：raw.githubusercontent.com → cdn.jsdelivr.net/gh
 #   register    是否注册 cli-anything 技能（默认 true）
 - insert:
     - id: cli-anything
       name: 'dsh-cli-anything'
       config:
         # commit: '34f519533bc175d2fe287ab8316b0dd99bb9cc43'
+        # mirrors:
+        #   - 'https://ghproxy.net/https://raw.githubusercontent.com/{repo}/{commit}/{path}'
         register: true

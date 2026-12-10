@@ -27,9 +27,27 @@
 ## 为什么不是把上游文档打进包里
 
 上游几乎每天在改。插件只存一个 commit 指针 + 缓存：
-- 首次使用按 commit 拉取（raw.githubusercontent.com），之后走本地缓存
+- 首次使用按 commit 拉取，之后走本地缓存（**之后每次调用都不联网**）
 - 离线也能用（有旧缓存就退回旧缓存）
 - 想跟新版：`cli_anything_refresh`，不用等插件发版
+
+### 镜像回退（国内网络）
+
+默认按顺序试两个源，**任意一个拿到整套文件就停**：
+
+1. `https://raw.githubusercontent.com/{repo}/{commit}/{path}` —— 官方源，国内常被墙
+2. `https://cdn.jsdelivr.net/gh/{repo}@{commit}/{path}` —— GitHub 内容 CDN，国内一般可通
+
+拉取结果记在 `meta.json` 的 `source` 字段，`cli_anything_status` 会显示 `served by` 是哪个域名。
+要换成自己的镜像，在 `cordis.patch.yml` 里给 `mirrors` 数组（**填了就替代默认链**）：
+
+```yaml
+mirrors:
+  - 'https://ghproxy.net/https://raw.githubusercontent.com/{repo}/{commit}/{path}'
+  - 'https://raw.githubusercontent.com/{repo}/{commit}/{path}'
+```
+
+模板占位符：`{repo}`、`{commit}`、`{path}`。四个镜像全失败时会报出每个 URL 的错误原因。
 
 ## 九条实战坑（技能里也写了）
 
