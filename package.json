@@ -1,7 +1,7 @@
 {
   "name": "dsh-cli-anything",
-  "version": "0.2.4",
-  "description": "CLI-Anything for DeepSeek Harness: turn any software or codebase into an agent-native CLI, following the upstream 7-phase harness playbook (pinned), with a DSH adapter and the pitfalls found in two real builds.",
+  "version": "0.2.5",
+  "description": "把任意软件或代码库变成 agent 能用的 CLI：内置上游 7 阶段 HARNESS 规程（按 commit 锁定拉取），外加 DSH 适配层与九条实战坑。",
   "meta": {
     "title": "CLI-Anything",
     "description": "把任意软件/代码库变成 agent 能用的 CLI：内置上游 HARNESS.md 的 7 阶段规程（锁定 commit）、DSH 适配层和 9 条实战坑。"
