@@ -176,17 +176,36 @@ agent 会：
 |---|---|---|
 | `commit` | 内置 pin | 想跟上游最新就换；`cli_anything_refresh` 也能临时拉 |
 | `cacheDir` | `~/.dsh/plugins-data/dsh-cli-anything` | 换目录后旧缓存不自动迁移 |
-| `mirrors` | raw → jsDelivr | 模板占位符 `{repo}` `{commit}` `{path}`；**非空即替换** |
+| `mirrors` | raw → jsDelivr → ghfast.top | 模板占位符 `{repo}` `{commit}` `{path}`；**非空即替换** |
 | `register` | `true` | 关掉后只有工具可用，不注册技能 |
 
 ### 镜像与国内网络
 
-默认按顺序试，**任一个拿到整套文件就停**：
+默认按顺序试三个源，**任一个拿到整套文件就停**：
 
-1. `raw.githubusercontent.com` —— 官方源，国内常被墙
-2. `cdn.jsdelivr.net/gh` —— GitHub 内容 CDN，国内一般可通
+| # | 源 | 说明 |
+|---|---|---|
+| 1 | `raw.githubusercontent.com` | 官方源，国内常被墙 |
+| 2 | `cdn.jsdelivr.net/gh` | GitHub 内容 CDN，多数网络可通 |
+| 3 | `ghfast.top`（第三方加速代理） | 前两个都被 **连接重置** 时兜底；只转发公开文档的读取 |
 
 结果记录在 `meta.json` 的 `source`，`cli_anything_status` 会显示 `served by` 是哪个域名。
+
+第三个源是**第三方转发**，介意的话在 config 里写死前两个即可关掉：
+
+```yaml
+mirrors:
+  - 'https://raw.githubusercontent.com/{repo}/{commit}/{path}'
+  - 'https://cdn.jsdelivr.net/gh/{repo}@{commit}/{path}'
+```
+
+### 拉不到上游文档时会怎样
+
+**技能不会消失。** 正文退化成只含内置适配层（约 7.6 KB：平台映射、环境前提、九条坑、验收清单），
+上游 7 阶段规程留空并附一行提示。`cli_anything_status` 会显示 `cached no` 并给出重试方式。
+
+这是 0.2.4 修掉的 bug：更早的版本在“无缓存 + 拉取失败”时会让技能从目录里整个消失，用户只看到
+“技能不存在”，很难判断是网络问题。
 
 > **jsDelivr 对新 commit 有索引延迟**：若把 pin 换成上游十几分钟内刚推的 commit，可能 raw 能取、
 > jsDelivr 仍 404。这不是 pin 坏了 —— 等 5–15 分钟重试、锁稍老一点的 commit，或换成按需抓取的代理镜像。
@@ -207,10 +226,12 @@ agent 会：
 ## 已知限制
 
 1. **上游会漂移**：规程是给 Claude Code 写的，适配层负责翻译；上游大改结构时需要跟进适配层
-2. **首次要联网一次**：之后完全离线可用（旧缓存兜底）
-3. **效果取决于模型**：技能提供方法，实现质量仍取决于宿主模型与工具集
-4. **产物依赖后端**：造出来的 CLI 需要目标机器装有对应软件（Blender / LibreOffice / ffmpeg…），插件不代装
-5. **镜像有延迟**：刚推的 commit 在 CDN 上可能暂时取不到（见上）
+2. **首次要联网一次**：之后完全离线可用（旧缓存兜底）；**拉不到时技能仍在**，只是正文缩成适配层
+3. **加载成本**：技能正文约 41k 字符（≈18–20k token），一次加载就是这个价；它省的是「反复翻上游文档」，
+   不是单次成本。只在真要造 CLI 时加载
+4. **效果取决于模型**：技能提供方法，实现质量仍取决于宿主模型与工具集
+5. **产物依赖后端**：造出来的 CLI 需要目标机器装有对应软件（Blender / LibreOffice / ffmpeg…），插件不代装
+6. **镜像有延迟**：刚推的 commit 在 CDN 上可能暂时取不到（见上）
 
 ---
 
