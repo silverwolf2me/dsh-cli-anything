@@ -1,6 +1,6 @@
 {
   "name": "dsh-cli-anything",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "把任意软件或代码库变成 agent 能用的 CLI：内置上游 7 阶段 HARNESS 规程（按 commit 锁定拉取），外加 DSH 适配层与九条实战坑。",
   "meta": {
     "title": "CLI-Anything",
@@ -40,5 +40,13 @@
     "agent-native",
     "cli"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/silverwolf2me/dsh-cli-anything.git"
+  },
+  "homepage": "https://github.com/silverwolf2me/dsh-cli-anything#readme",
+  "bugs": {
+    "url": "https://github.com/silverwolf2me/dsh-cli-anything/issues"
+  }
 }
